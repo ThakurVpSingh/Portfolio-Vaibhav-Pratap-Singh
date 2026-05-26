@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thakurvpsingh.github.io/Portfolio-Vaibhav-Pratap-Singh/sitemap.xml
