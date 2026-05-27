@@ -1086,6 +1086,87 @@ footer{position:relative;background:var(--bg2);overflow:hidden}
 /* ══ UTILITY ══════════════════════════════════════════════════ */
 .mt2{margin-top:2rem}
 .mt3{margin-top:3rem}
+
+/* ══ BLOG SHARING SYSTEM ══════════════════════════════════════ */
+.post-share-bar{
+  display:flex;
+  align-items:center;
+  gap:0.75rem;
+  margin:1.4rem 0;
+  padding:0.75rem 1.1rem;
+  background:var(--panel2);
+  border:1px solid var(--bd2);
+  border-radius:6px;
+  flex-wrap:wrap;
+}
+.share-lbl{
+  font-family:var(--fm);
+  font-size:0.69rem;
+  color:var(--tx2);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  margin-right:0.3rem;
+  font-weight:600;
+}
+.share-btn{
+  font-family:var(--fm);
+  font-size:0.65rem;
+  letter-spacing:0.04em;
+  padding:0.38rem 0.72rem;
+  background:var(--panel3);
+  border:1px solid var(--bd3);
+  color:var(--tx);
+  border-radius:4px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:0.35rem;
+  transition:all 0.2s var(--ease);
+}
+.share-btn:hover{
+  border-color:var(--a1);
+  color:var(--a1);
+  background:rgba(23,212,232,0.06);
+  transform:translateY(-1px);
+}
+.share-btn.sh-li:hover{
+  border-color:#0077b5;
+  color:#0077b5;
+  background:rgba(0,119,181,0.08);
+}
+.share-btn.sh-wa:hover{
+  border-color:#25d366;
+  color:#25d366;
+  background:rgba(37,211,102,0.08);
+}
+.share-btn.sh-tw:hover{
+  border-color:#ffffff;
+  color:#ffffff;
+  background:rgba(255,255,255,0.08);
+}
+.share-toast{
+  position:fixed;
+  bottom:2.2rem;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--panel3);
+  border:1px solid var(--a2);
+  color:var(--a2);
+  padding:0.75rem 1.4rem;
+  border-radius:6px;
+  font-family:var(--fm);
+  font-size:0.72rem;
+  letter-spacing:0.05em;
+  box-shadow:0 10px 30px rgba(0,245,160,0.15);
+  opacity:0;
+  pointer-events:none;
+  transition:all 0.3s var(--ease);
+  z-index:1000;
+}
+.share-toast.show{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
 </style>
 </head>
 <body>
@@ -1479,7 +1560,6 @@ footer{position:relative;background:var(--bg2);overflow:hidden}
           <input type="password" id="adminPw" class="fi" placeholder="Admin password" style="flex:1"/>
           <button class="btn-p" id="adminLogin" style="white-space:nowrap;padding:.78rem 1.5rem;font-size:.74rem">Login →</button>
         </div>
-        <div style="font-family:var(--fm);font-size:.62rem;color:var(--tx3);letter-spacing:.08em;margin-top:-.5rem">Default password: vaibhav2025</div>
         <button class="admin-close-btn" id="adminAuthClose">Cancel</button>
       </div>
     </div>
@@ -1572,7 +1652,7 @@ const EMAILJS_CONFIG = {
 // ═══════════════════════════════════════════════════════════════
 // ADMIN PASSWORD — change this to your preferred password
 // ═══════════════════════════════════════════════════════════════
-const ADMIN_PASSWORD = 'vaibhav2025';
+const ADMIN_PASSWORD = 'Jaan@91403010@58';
 
 // ═══════════════════════════════════════════════════════════════
 // INIT EMAILJS
@@ -1875,6 +1955,7 @@ function openPost(id){
   const modal=document.getElementById('postModal');
   const inner=document.getElementById('postInner');
   const dt=new Date(p.date).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const titleEncoded = encodeURIComponent(p.title);
   inner.innerHTML=`
     ${p.cover?`<img src="${p.cover}" class="post-cover" alt="${p.title}"/>`:''}
     <div class="post-category">${p.tag.charAt(0).toUpperCase()+p.tag.slice(1)}</div>
@@ -1887,6 +1968,16 @@ function openPost(id){
       </div>
       <div class="post-dt">${dt} · ${readingTime(p.content)}</div>
     </div>
+    
+    <!-- Share Bar Features -->
+    <div class="post-share-bar">
+      <span class="share-lbl">Share:</span>
+      <button class="share-btn sh-link" onclick="sharePost('link', '${p.id}', '${titleEncoded}')">🔗 Copy Link</button>
+      <button class="share-btn sh-li" onclick="sharePost('linkedin', '${p.id}', '${titleEncoded}')">💼 LinkedIn</button>
+      <button class="share-btn sh-wa" onclick="sharePost('whatsapp', '${p.id}', '${titleEncoded}')">💬 WhatsApp</button>
+      <button class="share-btn sh-tw" onclick="sharePost('twitter', '${p.id}', '${titleEncoded}')">𝕏 Twitter</button>
+    </div>
+
     <div class="post-content">${p.content}</div>
   `;
   modal.classList.add('open');
@@ -1897,6 +1988,11 @@ function openPost(id){
 document.getElementById('postClose').addEventListener('click',()=>{
   document.getElementById('postModal').classList.remove('open');
   document.body.style.overflow='hidden'; // keep blog page scroll locked
+  // Strip post parameter from query parameters smoothly on close
+  if(history.pushState){
+    const newurl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+    window.history.pushState({path:newurl},'',newurl);
+  }
 });
 
 // Blog tag filters
@@ -2056,6 +2152,64 @@ window.deletePost=function(id){
   blogs=blogs.filter(p=>p.id!==id);
   saveBlog();renderBlogGrid();renderAdminList();
 };
+
+// ═══════════════════════════════════════════════════════════════
+// BLOG SHARE & DEEP ROUTING FUNCTIONS
+// ═══════════════════════════════════════════════════════════════
+window.sharePost = function(platform, id, titleEncoded) {
+  const title = decodeURIComponent(titleEncoded);
+  const shareUrl = window.location.origin + window.location.pathname + '?post=' + id;
+  
+  if (platform === 'link') {
+    navigator.clipboard.writeText(shareUrl).then(() => {
+      showShareToast('✓ Link copied to clipboard!');
+    }).catch(err => {
+      // Fallback
+      const input = document.createElement('input');
+      input.value = shareUrl;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+      showShareToast('✓ Link copied to clipboard!');
+    });
+  } else if (platform === 'linkedin') {
+    window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`, '_blank');
+  } else if (platform === 'whatsapp') {
+    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(title + ' - ' + shareUrl)}`, '_blank');
+  } else if (platform === 'twitter') {
+    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(shareUrl)}`, '_blank');
+  }
+};
+
+function showShareToast(msg) {
+  let toast = document.getElementById('shareToast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'shareToast';
+    toast.className = 'share-toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2500);
+}
+
+// Check deep linking query parameter on load
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const postId = params.get('post');
+  if (postId) {
+    // Open the blog page overlay first
+    openBlogPage();
+    // Then open the specific post modal after transition completes
+    setTimeout(() => {
+      openPost(postId);
+    }, 450);
+  }
+});
 </script>
 </body>
 </html>

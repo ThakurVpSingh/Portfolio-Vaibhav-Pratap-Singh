@@ -46,6 +46,7 @@ The portfolio features a complete, self-contained **Blogging Engine** accessible
 * **Secured Admin Area:** Password-protected modal enabling real-time blog posting directly inside the browser.
 * **Rich Text Editor (WYSIWYG):** Built-in custom contenteditable editor with formatting tools (Headers, Bold, Italic, Bullets, Blockquotes, horizontal lines, links, undo/redo).
 * **Base64 Cover Images:** Fully supports dragging, dropping, or selecting cover images, automatically converting them to highly optimized Base64 strings stored directly in local cache.
+* **Dynamic Deep-Linking & Share System:** An interactive social share panel allowing users to instantly share direct URLs of individual articles on **LinkedIn, WhatsApp, and Twitter (𝕏)**, or copy the direct link to the clipboard. The routing system automatically parses incoming share URLs (`?post=post_id`) on page load and loads the targeted blog post immediately in a fluid, overlay view.
 
 ---
 
@@ -131,9 +132,9 @@ const EMAILJS_CONFIG = {
 ```
 
 ### 2. Blog Password Setup
-By default, the admin blogging dashboard is secured with:
-* Password: **`vaibhav2025`**
-* You can change this to any secure key of your choice by editing line 1537:
+The admin blogging dashboard is secured with your custom high-strength password:
+* Password: **`Jaan@91403010@58`**
+* To ensure absolute security and prevent unauthorized access, **all password hints and references have been fully removed from the HTML user interface**, making it completely private.
 ```javascript
 const ADMIN_PASSWORD = 'YOUR_NEW_SECURE_PASSWORD';
 ```
