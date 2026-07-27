@@ -26,7 +26,7 @@
 
 
   <!-- CONTACT HERO -->
-  <section class="wrap reveal-on-scroll" style="padding-top:6rem">
+  <section class="wrap reveal-on-scroll page-hero-wrap">
 
     <!-- SINGLE-LINE PAGE TRACKING BREADCRUMB -->
     <div class="breadcrumb-single-line">
@@ -42,7 +42,7 @@
     </p>
 
     <!-- CONTACT GRID -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:2.5rem">
+    <div class="grid-cards">
 
       <!-- LEFT: DIRECT CHANNELS -->
       <div style="display:flex;flex-direction:column;gap:1.5rem">
@@ -68,7 +68,7 @@
         <p style="font-size:0.88rem;color:var(--text-gray-400);margin-bottom:1.5rem">Submits payload directly to backend Express `/api/contact` API.</p>
 
         <form id="contactForm" onsubmit="event.preventDefault(); handleMernSubmit();">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-bottom:1.2rem">
             <div>
               <label style="font-family:var(--font-code);font-size:0.7rem;color:var(--text-gray-400);text-transform:uppercase;display:block;margin-bottom:0.4rem">Your Name *</label>
               <input type="text" id="cName" required placeholder="John Doe" style="width:100%;padding:0.75rem;background:#000000;border:1px solid var(--border-cream);border-radius:8px;color:var(--primary-cream);outline:none"/>
@@ -104,18 +104,18 @@
   </section>
 
   <!-- FOOTER -->
-  <footer style="background:#000000;border-top:1px solid var(--border-cream);padding:4rem 3.5rem 2.5rem;margin-top:4rem">
-    <div style="max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem">
+  <footer class="site-footer">
+    <div class="footer-wrap">
       <div>
         <div style="font-size:1.2rem;font-weight:700;color:var(--primary-cream)">Vaibhav Pratap Singh</div>
         <div style="font-size:0.85rem;color:var(--text-gray-500);margin-top:0.2rem">FullStack MERN Developer · Gurgaon, India</div>
       </div>
-      <div style="display:flex;gap:2rem;font-size:0.85rem">
-        <a href="index.html" style="color:var(--primary-cream-muted);text-decoration:none">Home</a>
-        <a href="about.html" style="color:var(--primary-cream-muted);text-decoration:none">About</a>
-        <a href="experience.html" style="color:var(--primary-cream-muted);text-decoration:none">Experience</a>
-        <a href="projects.html" style="color:var(--primary-cream-muted);text-decoration:none">Projects</a>
-        <a href="contact.html" style="color:var(--primary-cream-muted);text-decoration:none">Contact</a>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
       </div>
     </div>
   </footer>

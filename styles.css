@@ -186,27 +186,30 @@ body {
   font-weight: 700;
 }
 
-/* legacy alias for pages using .hanging-navbar */
+/* hanging-navbar — fixed pill at top center, works on every page */
 .hanging-navbar {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 50;
-  background: #000000;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   border-bottom-left-radius: 1.5rem;
   border-bottom-right-radius: 1.5rem;
   padding: 0.6rem 2rem;
   display: flex;
   align-items: center;
-  gap: 2.2rem;
+  gap: 2rem;
   border: 1px solid var(--border-cream);
   border-top: none;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.9);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  max-width: calc(100% - 2rem);
+  max-width: calc(100vw - 2rem);
+  white-space: nowrap;
 }
 .hanging-navbar::-webkit-scrollbar {
   display: none;
