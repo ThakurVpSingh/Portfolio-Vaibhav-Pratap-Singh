@@ -45,8 +45,7 @@ body {
   background-color: var(--bg-black);
   color: var(--primary-cream);
   line-height: 1.6;
-  overflow-x: hidden;
-  position: relative;
+  overflow-x: clip;
   min-height: 100vh;
 }
 
@@ -165,16 +164,22 @@ body {
 
 .mobile-nav-toggle {
   display: none;
-  background: #000000;
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(0, 0, 0, 0.85);
   border: 1px solid var(--border-cream);
   color: var(--primary-cream);
-  padding: 0.45rem 0.85rem;
-  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
   font-size: 1.3rem;
   cursor: pointer;
-  z-index: 101;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+  z-index: 9999;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
   transition: all 0.25s ease;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  line-height: 1;
 }
 .mobile-nav-toggle.open {
   background: var(--primary-cream);
@@ -365,9 +370,8 @@ body {
   }
   .mobile-nav-toggle {
     display: flex;
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
+    align-items: center;
+    justify-content: center;
   }
   .hero-inset-container {
     margin: 0.5rem;
