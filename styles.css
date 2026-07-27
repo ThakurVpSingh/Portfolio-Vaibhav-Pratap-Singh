@@ -13,6 +13,11 @@
   font-family: 'Almarai', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
 }
 
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
 :root {
   --bg-black: #000000;
   --bg-card-about: #101010;
@@ -39,14 +44,17 @@ html {
   font-size: 16px;
   background-color: var(--bg-black);
   color: var(--primary-cream);
+  width: 100%;
 }
 
 body {
   background-color: var(--bg-black);
   color: var(--primary-cream);
   line-height: 1.6;
-  overflow-x: clip;
+  overflow-x: hidden;
   min-height: 100vh;
+  width: 100%;
+  max-width: 100vw;
 }
 
 /* ══ SCROLL REVEAL ANIMATIONS ═══════════════════════════════════ */
@@ -221,6 +229,7 @@ body {
 
 /* ══ WRAPPERS & CONTAINERS ══════════════════════════════════════ */
 .wrap {
+  width: 100%;
   max-width: 1300px;
   margin: 0 auto;
   padding: 5rem 2rem;
@@ -230,6 +239,7 @@ body {
 
 .hero-inset-container {
   position: relative;
+  width: calc(100% - 2rem);
   min-height: calc(100vh - 2rem);
   margin: 1rem;
   border-radius: 2rem;
@@ -240,6 +250,43 @@ body {
   border: 1px solid var(--border-cream);
   background: #000;
 }
+
+/* ══ HERO GRID LAYOUT (12-col → 1-col on mobile) ═════════════════ */
+.hero-grid-layout {
+  position: relative;
+  z-index: 10;
+  padding: 3rem 3.5rem;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: end;
+  gap: 2rem;
+  width: 100%;
+}
+.hero-col-main {
+  grid-column: span 8 / span 8;
+}
+.hero-col-aside {
+  grid-column: span 4 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.hero-role-line {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-cream);
+  margin-top: 0.2rem;
+  min-height: 2rem;
+  display: flex;
+  align-items: center;
+}
+.hero-desc {
+  font-size: 0.92rem;
+  color: var(--primary-cream-70);
+  line-height: 1.45;
+  font-weight: 300;
+}
+
 
 /* ══ GIANT HERO TITLE WITH SUPERSCRIPT ASTERISK ══════════════════ */
 .giant-hero-title {
@@ -445,15 +492,20 @@ body {
   /* hero inset */
   .hero-inset-container {
     margin: 0.5rem;
+    width: calc(100% - 1rem);
     border-radius: 1.2rem;
     min-height: calc(100vh - 1rem);
   }
   .hero-grid-layout {
     grid-template-columns: 1fr !important;
+    padding: 2rem 1.5rem !important;
     gap: 1.5rem !important;
   }
-  .hero-grid-layout > div {
-    grid-column: span 1 / span 1 !important;
+  .hero-grid-layout > div,
+  .hero-col-main,
+  .hero-col-aside {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
   }
 
   /* sections */
