@@ -184,42 +184,29 @@
 
     loadSkills();
 
-    // Global Intersection Observer for Scroll Reveal
-    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    // SCROLL REVEAL OBSERVER ENGINE
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('revealed');
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
 
-    revealElements.forEach(el => revealObserver.observe(el));
-
-    // Mobile Drawer JavaScript (Toggle Open/Close on Click)
-    const toggle = document.getElementById('mobileNavToggle');
-    const overlay = document.getElementById('mobileDrawerOverlay');
-    const drawer = document.getElementById('mobileDrawer');
-    const closeBtn = document.getElementById('mobileDrawerClose');
-
-    if (toggle) {
-      toggle.addEventListener('click', () => {
-        drawer.classList.toggle('open');
-        overlay.classList.toggle('open');
+    function initScrollReveals() {
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) {
+          el.classList.add('revealed');
+        } else {
+          revealObserver.observe(el);
+        }
       });
     }
-    if (closeBtn) {
-      closeBtn.addEventListener('click', () => {
-        drawer.classList.remove('open');
-        overlay.classList.remove('open');
-      });
-    }
-    if (overlay) {
-      overlay.addEventListener('click', () => {
-        drawer.classList.remove('open');
-        overlay.classList.remove('open');
-      });
-    }
+
+    initScrollReveals();
+    window.addEventListener('scroll', initScrollReveals, { passive: true });
   </script>
+
 </body>
 </html>
