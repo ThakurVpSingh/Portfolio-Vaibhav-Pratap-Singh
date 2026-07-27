@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Experience — Vaibhav Pratap Singh</title>
+
+  <meta name="description" content="Technical experience of Vaibhav Pratap Singh. FullStack / Associate Developer at Concentrix, Adobe Creative Cloud Specialist at Teleperformance, and iEnergizer Amazon Support."/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <meta name="theme-color" content="#000000"/>
+
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- MOBILE NAV TOGGLE & DRAWER -->
+  <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation">☰</button>
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay"></div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <button class="mobile-drawer-close" id="mobileDrawerClose">✕</button>
+    <a href="index.html" class="mobile-drawer-link">Home</a>
+    <a href="about.html" class="mobile-drawer-link">About</a>
+    <a href="experience.html" class="mobile-drawer-link active">Experience</a>
+    <a href="projects.html" class="mobile-drawer-link">Projects</a>
+    <a href="skills.html" class="mobile-drawer-link">Skills</a>
+    <a href="blog.html" class="mobile-drawer-link">Blog</a>
+    <a href="contact.html" class="mobile-drawer-link">Contact</a>
+  </div>
+
+  <!-- NAVBAR: TOP HANGING BLACK PILL -->
+  <nav class="hanging-navbar">
+    <a href="index.html" class="hanging-nav-link">Home</a>
+    <a href="about.html" class="hanging-nav-link">About</a>
+    <a href="experience.html" class="hanging-nav-link active">Experience</a>
+    <a href="projects.html" class="hanging-nav-link">Projects</a>
+    <a href="skills.html" class="hanging-nav-link">Skills</a>
+    <a href="blog.html" class="hanging-nav-link">Blog</a>
+    <a href="contact.html" class="hanging-nav-link">Contact</a>
+  </nav>
+
+  <!-- EXPERIENCE HERO -->
+  <section class="wrap reveal-on-scroll" style="padding-top:6rem">
+
+    <!-- SINGLE-LINE PAGE TRACKING BREADCRUMB -->
+    <div class="breadcrumb-single-line">
+      <a href="index.html">Home</a>
+      <span class="sep">/</span>
+      <span class="curr">Experience</span>
+    </div>
+
+    <div style="font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--primary-cream-muted);margin-bottom:0.8rem">02 — Career Journey</div>
+    <h1 style="font-size:clamp(2.4rem, 5vw, 4rem);font-weight:700;color:var(--primary-cream);margin-bottom:1rem">Technical Experience Breakdown</h1>
+    <p style="font-size:1.05rem;color:var(--text-gray-400);max-width:620px;font-weight:300;margin-bottom:3.5rem">
+      Detailed engineering breakdown across FullStack MERN development, cross-platform Adobe software diagnostics, network routing, and enterprise systems support.
+    </p>
+
+    <!-- EXPERIENCE TIMELINE CONTAINER (DYNAMIC FROM REST API) -->
+    <div id="experienceContainer" style="display:flex;flex-direction:column;gap:2rem">
+      <!-- Injected via JavaScript from /api/experience -->
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:#000000;border-top:1px solid var(--border-cream);padding:4rem 3.5rem 2.5rem;margin-top:4rem">
+    <div style="max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem">
+      <div>
+        <div style="font-size:1.2rem;font-weight:700;color:var(--primary-cream)">Vaibhav Pratap Singh</div>
+        <div style="font-size:0.85rem;color:var(--text-gray-500);margin-top:0.2rem">FullStack MERN Developer · Gurgaon, India</div>
+      </div>
+      <div style="display:flex;gap:2rem;font-size:0.85rem">
+        <a href="index.html" style="color:var(--primary-cream-muted);text-decoration:none">Home</a>
+        <a href="about.html" style="color:var(--primary-cream-muted);text-decoration:none">About</a>
+        <a href="experience.html" style="color:var(--primary-cream-muted);text-decoration:none">Experience</a>
+        <a href="projects.html" style="color:var(--primary-cream-muted);text-decoration:none">Projects</a>
+        <a href="contact.html" style="color:var(--primary-cream-muted);text-decoration:none">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE = 'http://localhost:5000/api';
+
+    const fallbackExperiences = [
+      {
+        role: 'Frontend / Associate Developer',
+        specialization: 'US Enterprise Team — FullStack & Web Platform Engineering',
+        company: 'Concentrix India Pvt. Ltd.',
+        location: 'Gurgaon, Haryana, India',
+        period: 'Aug 2025 — Present',
+        responsibilities: [
+          'Spearhead frontend web development and FullStack MERN engineering initiatives for US enterprise digital platforms using modern HTML5, CSS3, JavaScript (ES6+), and React.js.',
+          'Troubleshoot and trace real-time client-side system flows, diagnosing UI render bugs, state synchronization failures, and optimizing platform performance workflows.',
+          'Author detailed technical specifications, architectural diagrams, and troubleshooting decision trees for internal engineering teams.',
+          'Maintain database records, API integration specs, and internal technical portals to maintain zero-downtime standards.'
+        ],
+        technologies: ['FullStack MERN', 'React.js', 'JavaScript (ES6+)', 'HTML5 / CSS3', 'System Flow Tracing', 'Database Records']
+      },
+      {
+        role: 'Technical Support Executive',
+        specialization: 'Adobe Creative Cloud Suite Specialist',
+        company: 'Teleperformance India',
+        location: 'Gurgaon / Remote',
+        period: 'Apr 2025 — Jul 2025',
+        responsibilities: [
+          'Worked extensively across Adobe Creative Cloud enterprise software instances to diagnose and fix application crash dumps and runtime errors.',
+          'Conducted end-to-end troubleshooting across Windows, macOS, Android, iOS, Ubuntu, and Linux.',
+          'Configured client devices, setting network routes, resolving LAN connectivity drops, and managing enterprise user access rights.',
+          'Inspected system error logs, managed diagnostic datasets, and supported enterprise subscription and payment processing workflows.'
+        ],
+        technologies: ['Adobe Creative Cloud', 'Windows/Mac/iOS/Android/Linux', 'Crash Dump Analysis', 'LAN & Network Routing', 'Payment & Data Management']
+      },
+      {
+        role: 'Technical Support Executive',
+        specialization: 'Amazon Web Focus — Systems & Data Support',
+        company: 'iEnergizer India',
+        location: 'Noida / Gurgaon',
+        period: 'Apr 2024 — Apr 2025',
+        responsibilities: [
+          'Diagnosed and resolved over 1,500+ complex technical problems, including network routing drops, authentication blocks, and web UI render glitches.',
+          'Utilized Chrome DevTools to inspect HTTP headers, network socket packets, and CORS payloads to isolate backend microservice connection failures.',
+          'Authored comprehensive technical execution playbooks for L2 engineers, accelerating diagnostic turnarounds on core authentication and API modules.',
+          'Worked extensively on operational data management using Power BI, MS Excel, and CRM portal administration.'
+        ],
+        technologies: ['Web & App Support', 'LAN & Network Diagnostics', 'Desktop Support', 'Windows Config', 'Power BI', 'MS Excel', 'CRM Portals']
+      }
+    ];
+
+    async function loadExperiences() {
+      const container = document.getElementById('experienceContainer');
+      let data = fallbackExperiences;
+
+      try {
+        const res = await fetch(`${API_BASE}/experience`);
+        if (res.ok) {
+          const json = await res.json();
+          if (json.data && json.data.length > 0) data = json.data;
+        }
+      } catch (err) {
+        console.warn('API fallback active for experience.');
+      }
+
+      container.innerHTML = data.map(exp => `
+        <div class="card-prisma-about reveal-on-scroll" style="text-align:left;max-width:100%;padding:2.5rem">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:0.8rem">
+            <div>
+              <h3 style="font-size:1.4rem;font-weight:700;color:var(--primary-cream);margin-bottom:0.3rem">${exp.role}</h3>
+              <div style="font-size:0.88rem;color:var(--text-gray-400)">${exp.company} • ${exp.location}</div>
+            </div>
+            <span style="font-family:var(--font-code);font-size:0.8rem;padding:0.4rem 0.9rem;border:1px solid var(--border-cream);border-radius:30px;color:var(--primary-cream-muted)">${exp.period}</span>
+          </div>
+
+          <div style="font-size:0.88rem;color:var(--primary-cream-muted);margin-bottom:1.5rem;font-weight:600">${exp.specialization}</div>
+
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.6rem;font-size:0.92rem;color:var(--text-gray-400);margin-bottom:1.8rem;font-weight:300">
+            ${exp.responsibilities.map(r => `<li style="position:relative;padding-left:1.5rem"><span style="position:absolute;left:0;color:var(--primary-cream)">▸</span> ${r}</li>`).join('')}
+          </ul>
+
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;padding-top:1.2rem;border-top:1px solid var(--border-cream)">
+            ${exp.technologies.map(t => `<span style="font-family:var(--font-code);font-size:0.7rem;padding:0.3rem 0.7rem;background:rgba(255,255,255,0.05);border-radius:4px;color:var(--primary-cream-muted)">${t}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
+    }
+
+    loadExperiences();
+
+    // Global Intersection Observer for Scroll Reveal
+    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Mobile Drawer JavaScript (Toggle Open/Close on Click)
+    const toggle = document.getElementById('mobileNavToggle');
+    const overlay = document.getElementById('mobileDrawerOverlay');
+    const drawer = document.getElementById('mobileDrawer');
+    const closeBtn = document.getElementById('mobileDrawerClose');
+
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        drawer.classList.toggle('open');
+        overlay.classList.toggle('open');
+      });
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        overlay.classList.remove('open');
+      });
+    }
+    if (overlay) {
+      overlay.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        overlay.classList.remove('open');
+      });
+    }
+  </script>
+</body>
+</html>

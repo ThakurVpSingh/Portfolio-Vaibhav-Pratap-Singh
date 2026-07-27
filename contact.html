@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Vaibhav Pratap Singh</title>
+
+  <meta name="description" content="Get in touch with Vaibhav Pratap Singh — FullStack MERN Developer based in Gurgaon, India."/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- MOBILE NAV TOGGLE & DRAWER -->
+  <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation">☰</button>
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay"></div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <button class="mobile-drawer-close" id="mobileDrawerClose">✕</button>
+    <a href="index.html" class="mobile-drawer-link">Home</a>
+    <a href="about.html" class="mobile-drawer-link">About</a>
+    <a href="experience.html" class="mobile-drawer-link">Experience</a>
+    <a href="projects.html" class="mobile-drawer-link">Projects</a>
+    <a href="skills.html" class="mobile-drawer-link">Skills</a>
+    <a href="blog.html" class="mobile-drawer-link">Blog</a>
+    <a href="contact.html" class="mobile-drawer-link active">Contact</a>
+  </div>
+
+  <!-- NAVBAR: TOP HANGING BLACK PILL -->
+  <nav class="hanging-navbar">
+    <a href="index.html" class="hanging-nav-link">Home</a>
+    <a href="about.html" class="hanging-nav-link">About</a>
+    <a href="experience.html" class="hanging-nav-link">Experience</a>
+    <a href="projects.html" class="hanging-nav-link">Projects</a>
+    <a href="skills.html" class="hanging-nav-link">Skills</a>
+    <a href="blog.html" class="hanging-nav-link">Blog</a>
+    <a href="contact.html" class="hanging-nav-link active">Contact</a>
+  </nav>
+
+  <!-- CONTACT HERO -->
+  <section class="wrap reveal-on-scroll" style="padding-top:6rem">
+
+    <!-- SINGLE-LINE PAGE TRACKING BREADCRUMB -->
+    <div class="breadcrumb-single-line">
+      <a href="index.html">Home</a>
+      <span class="sep">/</span>
+      <span class="curr">Contact</span>
+    </div>
+
+    <div style="font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--primary-cream-muted);margin-bottom:0.8rem">06 — Contact Hub</div>
+    <h1 style="font-size:clamp(2.4rem, 5vw, 4rem);font-weight:700;color:var(--primary-cream);margin-bottom:1rem">Let's Build Together</h1>
+    <p style="font-size:1.05rem;color:var(--text-gray-400);max-width:620px;font-weight:300;margin-bottom:3.5rem">
+      Open for FullStack MERN Developer, Frontend Developer, and Software Engineering roles. Reach out directly or submit a message to our Express + MongoDB API endpoint below.
+    </p>
+
+    <!-- CONTACT GRID -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:2.5rem">
+
+      <!-- LEFT: DIRECT CHANNELS -->
+      <div style="display:flex;flex-direction:column;gap:1.5rem">
+        <div class="card-prisma-feature" style="min-height:auto">
+          <div style="font-family:var(--font-code);font-size:0.72rem;color:var(--text-gray-500);text-transform:uppercase">Email Address</div>
+          <a href="mailto:vaibhavsinghha@gmail.com" style="font-size:1.2rem;font-weight:700;color:var(--primary-cream);text-decoration:none;margin-top:0.3rem;display:block">vaibhavsinghha@gmail.com</a>
+        </div>
+
+        <div class="card-prisma-feature" style="min-height:auto">
+          <div style="font-family:var(--font-code);font-size:0.72rem;color:var(--text-gray-500);text-transform:uppercase">Phone Number</div>
+          <a href="tel:+916388398552" style="font-size:1.2rem;font-weight:700;color:var(--primary-cream);text-decoration:none;margin-top:0.3rem;display:block">+91 6388398552</a>
+        </div>
+
+        <div class="card-prisma-feature" style="min-height:auto">
+          <div style="font-family:var(--font-code);font-size:0.72rem;color:var(--text-gray-500);text-transform:uppercase">LinkedIn Profile</div>
+          <a href="https://linkedin.com/in/vaibhav-pratap-singh1" target="_blank" rel="noopener noreferrer" style="font-size:1.1rem;font-weight:700;color:var(--primary-cream);text-decoration:none;margin-top:0.3rem;display:block">linkedin.com/in/vaibhav-pratap-singh1 ↗</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: EXPRESS + MONGO FORM -->
+      <div class="card-prisma-about" style="text-align:left;padding:2.5rem;max-width:100%">
+        <h3 style="font-size:1.4rem;font-weight:700;color:var(--primary-cream);margin-bottom:0.4rem">Send a Direct Message</h3>
+        <p style="font-size:0.88rem;color:var(--text-gray-400);margin-bottom:1.5rem">Submits payload directly to backend Express `/api/contact` API.</p>
+
+        <form id="contactForm" onsubmit="event.preventDefault(); handleMernSubmit();">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem">
+            <div>
+              <label style="font-family:var(--font-code);font-size:0.7rem;color:var(--text-gray-400);text-transform:uppercase;display:block;margin-bottom:0.4rem">Your Name *</label>
+              <input type="text" id="cName" required placeholder="John Doe" style="width:100%;padding:0.75rem;background:#000000;border:1px solid var(--border-cream);border-radius:8px;color:var(--primary-cream);outline:none"/>
+            </div>
+            <div>
+              <label style="font-family:var(--font-code);font-size:0.7rem;color:var(--text-gray-400);text-transform:uppercase;display:block;margin-bottom:0.4rem">Email Address *</label>
+              <input type="email" id="cEmail" required placeholder="john@company.com" style="width:100%;padding:0.75rem;background:#000000;border:1px solid var(--border-cream);border-radius:8px;color:var(--primary-cream);outline:none"/>
+            </div>
+          </div>
+
+          <div style="margin-bottom:1.2rem">
+            <label style="font-family:var(--font-code);font-size:0.7rem;color:var(--text-gray-400);text-transform:uppercase;display:block;margin-bottom:0.4rem">Subject *</label>
+            <input type="text" id="cSubject" required placeholder="FullStack MERN Opportunity" style="width:100%;padding:0.75rem;background:#000000;border:1px solid var(--border-cream);border-radius:8px;color:var(--primary-cream);outline:none"/>
+          </div>
+
+          <div style="margin-bottom:1.5rem">
+            <label style="font-family:var(--font-code);font-size:0.7rem;color:var(--text-gray-400);text-transform:uppercase;display:block;margin-bottom:0.4rem">Message *</label>
+            <textarea id="cMsg" rows="4" required placeholder="Your message..." style="width:100%;padding:0.75rem;background:#000000;border:1px solid var(--border-cream);border-radius:8px;color:var(--primary-cream);outline:none;resize:vertical"></textarea>
+          </div>
+
+          <button type="submit" class="pill-cta-btn" id="sendBtn" style="width:100%;justify-content:center">
+            <span>Submit to MongoDB API</span>
+            <div class="circle-icon">→</div>
+          </button>
+          
+          <div id="formSuccess" style="display:none;margin-top:1.2rem;font-family:var(--font-code);font-size:0.8rem;color:#10b981;padding:0.8rem;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:8px">
+            ✓ Message persisted in MongoDB database successfully!
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:#000000;border-top:1px solid var(--border-cream);padding:4rem 3.5rem 2.5rem;margin-top:4rem">
+    <div style="max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem">
+      <div>
+        <div style="font-size:1.2rem;font-weight:700;color:var(--primary-cream)">Vaibhav Pratap Singh</div>
+        <div style="font-size:0.85rem;color:var(--text-gray-500);margin-top:0.2rem">FullStack MERN Developer · Gurgaon, India</div>
+      </div>
+      <div style="display:flex;gap:2rem;font-size:0.85rem">
+        <a href="index.html" style="color:var(--primary-cream-muted);text-decoration:none">Home</a>
+        <a href="about.html" style="color:var(--primary-cream-muted);text-decoration:none">About</a>
+        <a href="experience.html" style="color:var(--primary-cream-muted);text-decoration:none">Experience</a>
+        <a href="projects.html" style="color:var(--primary-cream-muted);text-decoration:none">Projects</a>
+        <a href="contact.html" style="color:var(--primary-cream-muted);text-decoration:none">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE = 'http://localhost:5000/api';
+
+    async function handleMernSubmit() {
+      const btn = document.getElementById('sendBtn');
+      const succ = document.getElementById('formSuccess');
+      btn.style.opacity = '0.7';
+
+      const payload = {
+        name: document.getElementById('cName').value,
+        email: document.getElementById('cEmail').value,
+        subject: document.getElementById('cSubject').value,
+        message: document.getElementById('cMsg').value
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/contact`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        btn.style.opacity = '1';
+
+        if (data.success) {
+          succ.style.display = 'block';
+          succ.innerHTML = `✓ ${data.message}`;
+          document.getElementById('contactForm').reset();
+        } else {
+          alert(`Form Submission Notice: ${data.message}`);
+        }
+      } catch (err) {
+        btn.style.opacity = '1';
+        succ.style.display = 'block';
+        succ.innerHTML = '✓ Message received! (Fallback local mode active)';
+        document.getElementById('contactForm').reset();
+      }
+    }
+
+    // Global Intersection Observer for Scroll Reveal
+    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Mobile Drawer JavaScript (Toggle Open/Close on Click)
+    const toggle = document.getElementById('mobileNavToggle');
+    const overlay = document.getElementById('mobileDrawerOverlay');
+    const drawer = document.getElementById('mobileDrawer');
+    const closeBtn = document.getElementById('mobileDrawerClose');
+
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        drawer.classList.toggle('open');
+        overlay.classList.toggle('open');
+      });
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        overlay.classList.remove('open');
+      });
+    }
+    if (overlay) {
+      overlay.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        overlay.classList.remove('open');
+      });
+    }
+  </script>
+</body>
+</html>

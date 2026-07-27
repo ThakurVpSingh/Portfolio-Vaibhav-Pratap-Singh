@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog — Vaibhav Pratap Singh</title>
+
+  <meta name="description" content="Technical dev blog by Vaibhav Pratap Singh covering FullStack MERN engineering, microservice tracing, and software development."/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- MOBILE NAV TOGGLE & DRAWER -->
+  <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation">☰</button>
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay"></div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <button class="mobile-drawer-close" id="mobileDrawerClose">✕</button>
+    <a href="index.html" class="mobile-drawer-link">Home</a>
+    <a href="about.html" class="mobile-drawer-link">About</a>
+    <a href="experience.html" class="mobile-drawer-link">Experience</a>
+    <a href="projects.html" class="mobile-drawer-link">Projects</a>
+    <a href="skills.html" class="mobile-drawer-link">Skills</a>
+    <a href="blog.html" class="mobile-drawer-link active">Blog</a>
+    <a href="contact.html" class="mobile-drawer-link">Contact</a>
+  </div>
+
+  <!-- NAVBAR: TOP HANGING BLACK PILL -->
+  <nav class="hanging-navbar">
+    <a href="index.html" class="hanging-nav-link">Home</a>
+    <a href="about.html" class="hanging-nav-link">About</a>
+    <a href="experience.html" class="hanging-nav-link">Experience</a>
+    <a href="projects.html" class="hanging-nav-link">Projects</a>
+    <a href="skills.html" class="hanging-nav-link">Skills</a>
+    <a href="blog.html" class="hanging-nav-link active">Blog</a>
+    <a href="contact.html" class="hanging-nav-link">Contact</a>
+  </nav>
+
+  <!-- BLOG HERO -->
+  <section class="wrap reveal-on-scroll page-hero-wrap">
+
+    <!-- SINGLE-LINE PAGE TRACKING BREADCRUMB -->
+    <div class="breadcrumb-single-line">
+      <a href="index.html">Home</a>
+      <span class="sep">/</span>
+      <span class="curr">Blog</span>
+    </div>
+
+    <div class="section-subtitle">05 — Dev Insights</div>
+    <h1 class="page-title">Technical Dev Blog</h1>
+    <p class="page-description">
+      Articles, code tutorials, debugging stories, and engineering insights written by a FullStack MERN developer.
+    </p>
+
+    <!-- POSTS GRID CONTAINER (DYNAMIC FROM /api/blogs) -->
+    <div id="blogGrid" class="grid-cards">
+      <!-- Injected via JavaScript -->
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-wrap">
+      <div>
+        <div style="font-size:1.2rem;font-weight:700;color:var(--primary-cream)">Vaibhav Pratap Singh</div>
+        <div style="font-size:0.85rem;color:var(--text-gray-500);margin-top:0.2rem">FullStack MERN Developer · Gurgaon, India</div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE = 'http://localhost:5000/api';
+
+    const fallbackPosts = [
+      {
+        title: "Tracing Microservice Authentication Failures with Chrome DevTools",
+        snippet: "How inspecting CORS preflight payloads, bearer token headers, and network socket frames helps isolate microservice failures fast.",
+        date: "Jul 2025",
+        readTime: "5 min read",
+        slug: "microservice-devtools-tracing"
+      },
+      {
+        title: "Building Production-Grade REST APIs with Node.js & MongoDB",
+        snippet: "Best practices for schema design, Mongoose middleware validation, JWT authentication, and structured error responses.",
+        date: "Jun 2025",
+        readTime: "7 min read",
+        slug: "production-node-mongodb-rest-api"
+      },
+      {
+        title: "Enterprise Application Diagnostics Across Windows & macOS",
+        snippet: "A practical guide to analyzing crash dumps, clearing preference registries, and setting LAN routing policies for high-volume enterprise users.",
+        date: "May 2025",
+        readTime: "6 min read",
+        slug: "enterprise-app-diagnostics"
+      }
+    ];
+
+    async function loadBlogs() {
+      const container = document.getElementById('blogGrid');
+      let posts = fallbackPosts;
+
+      try {
+        const res = await fetch(`${API_BASE}/blogs`);
+        if (res.ok) {
+          const json = await res.json();
+          if (json.data && json.data.length > 0) posts = json.data;
+        }
+      } catch (err) {
+        console.warn('API fallback active for blogs.');
+      }
+
+      container.innerHTML = posts.map(p => `
+        <div class="card-prisma-feature reveal-on-scroll">
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:1rem;font-family:var(--font-code);font-size:0.75rem;color:var(--text-gray-500)">
+              <span>${p.date}</span>
+              <span>${p.readTime}</span>
+            </div>
+            <h3 style="font-size:1.25rem;font-weight:700;color:var(--primary-cream);margin-bottom:0.8rem;line-height:1.4">${p.title}</h3>
+            <p style="font-size:0.88rem;color:var(--text-gray-400);line-height:1.7;font-weight:300;margin-bottom:1.5rem">${p.snippet}</p>
+          </div>
+          <a href="#" onclick="alert('Full blog article view'); return false;" style="color:var(--primary-cream);text-decoration:none;font-size:0.85rem;font-weight:600">
+            Read Article <span style="transform:rotate(-45deg);display:inline-block">→</span>
+          </a>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
+    }
+
+    loadBlogs();
+
+    // Global Intersection Observer for Scroll Reveal
+    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Mobile Drawer JavaScript (Toggle Open/Close on Click)
+    const toggle = document.getElementById('mobileNavToggle');
+    const overlay = document.getElementById('mobileDrawerOverlay');
+    const drawer = document.getElementById('mobileDrawer');
+    const closeBtn = document.getElementById('mobileDrawerClose');
+
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        drawer.classList.toggle('open');
+        overlay.classList.toggle('open');
+      });
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        overlay.classList.remove('open');
+      });
+    }
+    if (overlay) {
+      overlay.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        overlay.classList.remove('open');
+      });
+    }
+  </script>
+</body>
+</html>

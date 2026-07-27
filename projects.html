@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects — Vaibhav Pratap Singh</title>
+
+  <meta name="description" content="Projects and GitHub repositories by Vaibhav Pratap Singh featuring FullStack MERN application architecture, TypeScript, React, and REST APIs."/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <meta name="theme-color" content="#000000"/>
+
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- MOBILE NAV TOGGLE & DRAWER -->
+  <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation">☰</button>
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay"></div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <button class="mobile-drawer-close" id="mobileDrawerClose">✕</button>
+    <a href="index.html" class="mobile-drawer-link">Home</a>
+    <a href="about.html" class="mobile-drawer-link">About</a>
+    <a href="experience.html" class="mobile-drawer-link">Experience</a>
+    <a href="projects.html" class="mobile-drawer-link active">Projects</a>
+    <a href="skills.html" class="mobile-drawer-link">Skills</a>
+    <a href="blog.html" class="mobile-drawer-link">Blog</a>
+    <a href="contact.html" class="mobile-drawer-link">Contact</a>
+  </div>
+
+  <!-- NAVBAR: TOP HANGING BLACK PILL -->
+  <nav class="hanging-navbar">
+    <a href="index.html" class="hanging-nav-link">Home</a>
+    <a href="about.html" class="hanging-nav-link">About</a>
+    <a href="experience.html" class="hanging-nav-link">Experience</a>
+    <a href="projects.html" class="hanging-nav-link active">Projects</a>
+    <a href="skills.html" class="hanging-nav-link">Skills</a>
+    <a href="blog.html" class="hanging-nav-link">Blog</a>
+    <a href="contact.html" class="hanging-nav-link">Contact</a>
+  </nav>
+
+  <!-- PROJECTS HERO -->
+  <section class="wrap reveal-on-scroll" style="padding-top:6rem">
+
+    <!-- SINGLE-LINE PAGE TRACKING BREADCRUMB -->
+    <div class="breadcrumb-single-line">
+      <a href="index.html">Home</a>
+      <span class="sep">/</span>
+      <span class="curr">Projects</span>
+    </div>
+
+    <div style="font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--primary-cream-muted);margin-bottom:0.8rem">03 — GitHub Showcase</div>
+    <h1 style="font-size:clamp(2.4rem, 5vw, 4rem);font-weight:700;color:var(--primary-cream);margin-bottom:1rem">FullStack Applications &amp; Projects</h1>
+    <p style="font-size:1.05rem;color:var(--text-gray-400);max-width:620px;font-weight:300;margin-bottom:3.5rem">
+      Explore production web applications and open-source GitHub repositories built using MongoDB, Express.js, React, Node.js, and TypeScript.
+    </p>
+
+    <!-- PROJECTS GRID (DYNAMIC FROM API) -->
+    <div id="projectsGrid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:1.8rem">
+      <!-- Injected via JavaScript from /api/projects -->
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:#000000;border-top:1px solid var(--border-cream);padding:4rem 3.5rem 2.5rem;margin-top:4rem">
+    <div style="max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem">
+      <div>
+        <div style="font-size:1.2rem;font-weight:700;color:var(--primary-cream)">Vaibhav Pratap Singh</div>
+        <div style="font-size:0.85rem;color:var(--text-gray-500);margin-top:0.2rem">FullStack MERN Developer · Gurgaon, India</div>
+      </div>
+      <div style="display:flex;gap:2rem;font-size:0.85rem">
+        <a href="index.html" style="color:var(--primary-cream-muted);text-decoration:none">Home</a>
+        <a href="about.html" style="color:var(--primary-cream-muted);text-decoration:none">About</a>
+        <a href="experience.html" style="color:var(--primary-cream-muted);text-decoration:none">Experience</a>
+        <a href="projects.html" style="color:var(--primary-cream-muted);text-decoration:none">Projects</a>
+        <a href="contact.html" style="color:var(--primary-cream-muted);text-decoration:none">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE = 'http://localhost:5000/api';
+
+    const fallbackProjects = [
+      {
+        title: "Mother's Bliss Web Application",
+        description: "High-performance, fully responsive web application built using TypeScript strict-type compile checking, Vite build optimization, and Tailwind CSS.",
+        repoUrl: "https://github.com/ThakurVpSingh/mothers-bliss",
+        tags: ["Vite", "TypeScript", "React", "Tailwind CSS"],
+        imageUrl: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop"
+      },
+      {
+        title: "FullStack Amazon E-Commerce Clone",
+        description: "Scalable full-stack e-commerce web application featuring decoupled architectural layers, secure JWT token-based session handling, cart state management, and MongoDB queries.",
+        repoUrl: "https://github.com/ThakurVpSingh/Amazon-clone-website",
+        tags: ["MERN Stack", "REST APIs", "JWT Auth", "MongoDB"],
+        imageUrl: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop"
+      },
+      {
+        title: "GitHub Profile README Generator",
+        description: "Interactive developer utility tool designed to generate custom GitHub profile READMEs with dynamic visitor counters, GitHub activity stats badges, and minimal UI customizers.",
+        repoUrl: "https://github.com/ThakurVpSingh/github-profile-readme-generator",
+        tags: ["Open Source", "JavaScript", "Developer Utility"],
+        imageUrl: "https://images.unsplash.com/photo-1618401471353-b98aedd04e11?q=80&w=1200&auto=format&fit=crop"
+      },
+      {
+        title: "Pure CSS Modern Login Page UI",
+        description: "Clean, responsive authentication interface crafted using pure CSS3 animations, glassmorphic card overlays, dynamic input focus states, and zero external framework dependencies.",
+        repoUrl: "https://github.com/ThakurVpSingh/Login_page",
+        tags: ["CSS3", "UI/UX Design", "Pure HTML5"],
+        imageUrl: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=1200&auto=format&fit=crop"
+      }
+    ];
+
+    async function loadProjects() {
+      const container = document.getElementById('projectsGrid');
+      let projects = fallbackProjects;
+
+      try {
+        const res = await fetch(`${API_BASE}/projects`);
+        if (res.ok) {
+          const json = await res.json();
+          if (json.data && json.data.length > 0) projects = json.data;
+        }
+      } catch (err) {
+        console.warn('API fallback active for projects.');
+      }
+
+      container.innerHTML = projects.map(p => `
+        <div class="card-prisma-feature reveal-on-scroll" style="padding:0;overflow:hidden">
+          <div style="height:200px;position:relative">
+            <img src="${p.imageUrl}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover"/>
+            <div style="position:absolute;inset:0;background:linear-gradient(to top, var(--bg-card-feature), transparent)"></div>
+          </div>
+          <div style="padding:1.8rem;display:flex;flex-direction:column;flex:1;justify-content:space-between">
+            <div>
+              <h3 style="font-size:1.3rem;font-weight:700;color:var(--primary-cream);margin-bottom:0.6rem">${p.title}</h3>
+              <p style="font-size:0.88rem;color:var(--text-gray-400);line-height:1.7;font-weight:300;margin-bottom:1.2rem">${p.description}</p>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid var(--border-cream)">
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+                ${p.tags.slice(0, 2).map(t => `<span style="font-family:var(--font-code);font-size:0.68rem;padding:0.25rem 0.55rem;background:rgba(255,255,255,0.05);border-radius:4px;color:var(--primary-cream-muted)">${t}</span>`).join('')}
+              </div>
+              <a href="${p.repoUrl}" target="_blank" style="color:var(--primary-cream);text-decoration:none;font-size:0.85rem;font-weight:600">
+                GitHub <span style="transform:rotate(-45deg);display:inline-block">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
+    }
+
+    loadProjects();
+
+    // Global Intersection Observer for Scroll Reveal
+    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Mobile Drawer JavaScript (Toggle Open/Close on Click)
+    const toggle = document.getElementById('mobileNavToggle');
+    const overlay = document.getElementById('mobileDrawerOverlay');
+    const drawer = document.getElementById('mobileDrawer');
+    const closeBtn = document.getElementById('mobileDrawerClose');
+
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        drawer.classList.toggle('open');
+        overlay.classList.toggle('open');
+      });
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        overlay.classList.remove('open');
+      });
+    }
+    if (overlay) {
+      overlay.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        overlay.classList.remove('open');
+      });
+    }
+  </script>
+</body>
+</html>
