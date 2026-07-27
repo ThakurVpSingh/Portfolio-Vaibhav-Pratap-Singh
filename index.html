@@ -18,25 +18,12 @@
 </head>
 <body>
 
-  <!-- MOBILE NAV TOGGLE & DRAWER -->
-  <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation">☰</button>
-  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay"></div>
-  <div class="mobile-drawer" id="mobileDrawer">
-    <button class="mobile-drawer-close" id="mobileDrawerClose">✕</button>
-    <a href="index.html" class="mobile-drawer-link active">Home</a>
-    <a href="about.html" class="mobile-drawer-link">About</a>
-    <a href="experience.html" class="mobile-drawer-link">Experience</a>
-    <a href="projects.html" class="mobile-drawer-link">Projects</a>
-    <a href="skills.html" class="mobile-drawer-link">Skills</a>
-    <a href="blog.html" class="mobile-drawer-link">Blog</a>
-    <a href="contact.html" class="mobile-drawer-link">Contact</a>
-  </div>
 
   <!-- SECTION 1: HERO (INSET VIEWPORT CONTAINER) -->
   <div class="hero-inset-container">
     
     <!-- BACKGROUND VIDEO -->
-    <video class="hero-video" autoPlay loop muted playsInline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0">
+    <video class="hero-video" autoplay loop muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0">
       <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4" type="video/mp4"/>
     </video>
 
@@ -44,7 +31,7 @@
     <div class="noise-overlay" style="z-index:1"></div>
     <div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(0,0,0,0.4), transparent 40%, rgba(0,0,0,0.85));z-index:2;pointer-events:none"></div>
 
-    <!-- NAVBAR: TOP HANGING BLACK PILL -->
+    <!-- NAVBAR: TOP HANGING SCROLLABLE PILL (no hamburger) -->
     <nav class="hanging-navbar">
       <a href="index.html" class="hanging-nav-link active">Home</a>
       <a href="about.html" class="hanging-nav-link">About</a>
@@ -310,33 +297,7 @@
 
     initScrollReveals();
     window.addEventListener('scroll', initScrollReveals, { passive: true });
-
-    // 4. MOBILE DRAWER JAVASCRIPT WITH MORPHING TOGGLE (☰ ➔ ✕)
-    const toggle = document.getElementById('mobileNavToggle');
-    const overlay = document.getElementById('mobileDrawerOverlay');
-    const drawer = document.getElementById('mobileDrawer');
-    const closeBtn = document.getElementById('mobileDrawerClose');
-
-    function closeMobileDrawer() {
-      if (drawer) drawer.classList.remove('open');
-      if (overlay) overlay.classList.remove('open');
-      if (toggle) {
-        toggle.classList.remove('open');
-        toggle.textContent = '☰';
-      }
-    }
-
-    if (toggle) {
-      toggle.addEventListener('click', () => {
-        const isOpen = drawer.classList.toggle('open');
-        overlay.classList.toggle('open');
-        toggle.classList.toggle('open');
-        toggle.textContent = isOpen ? '✕' : '☰';
-      });
-    }
-
-    if (closeBtn) closeBtn.addEventListener('click', closeMobileDrawer);
-    if (overlay) overlay.addEventListener('click', closeMobileDrawer);
   </script>
+
 </body>
 </html>
